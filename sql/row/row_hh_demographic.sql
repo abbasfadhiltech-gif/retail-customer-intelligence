@@ -1,5 +1,4 @@
-SET SEARCH_PATH TO retail_analytics;
-
+SET SEARCH_PATH TO row;
 CREATE TABLE row_household_demographic (
 classification_1 TEXT,
 classification_2 CHAR(1),

@@ -1,6 +1,7 @@
 SET SEARCH_PATH TO row;
 
-
+SELECT * 
+FROM row_transaction_data;
 -- ============================================================
 -- 1. CHECKING FOR DUPLICATES
 -- ============================================================

@@ -1,4 +1,4 @@
-SET SEARCH_PATH TO retail_analytics;
+SET SEARCH_PATH TO row;
 
 CREATE TABLE row_transaction_data(
 household_key INT,
