@@ -1,13 +1,13 @@
 SET SEARCH_PATH TO row;
 
-CREATE TABLE row_household_demographic (
-classification_1 TEXT,
-classification_2 CHAR(1),
-classification_3 TEXT,
-HOMEOWNER_DESC TEXT,
-classification_4 CHAR(2),
-KID_CATEGORY_DESC TEXT,
-household_key INT
+CREATE TABLE row_product (
+product_id INT,
+manufacturer INT,
+department TEXT,
+brand TEXT,
+commodity_desc TEXT,
+sub_commodity_desc TEXT,
+current_size_of_product VARCHAR(20)
 );
 
-SELECT * FROM row_household_demographic;
+SELECT * FROM row_product;
