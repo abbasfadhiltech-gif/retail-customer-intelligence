@@ -1,13 +1,26 @@
-SET SEARCH_PATH TO row;
 
-SELECT * 
-FROM row_transaction_data;
+SET SEARCH_PATH TO test;
+
+
+CREATE TABLE test_transaction_data AS
+SELECT * FROM row.row_transaction_data
+WHERE 1 = 0;
+
+
+INSERT INTO test_transaction_data
+SELECT * FROM row.row_transaction_data;
+
+
+SELECT *
+FROM test_transaction_data;
+
+
 -- ============================================================
--- 1. CHECKING FOR DUPLICATES
+-- 1. CHECKING FOR DUBLICATES
 -- ============================================================
 
 
-SELECT COUNT(*) AS dublicates
+SELECT COUNT(*) AS test_cnt
 FROM (
     SELECT *,
         COUNT(*) OVER (
@@ -25,7 +38,7 @@ FROM (
                 coupon_disc,
                 coupon_match_disc
         ) AS cnt
-    FROM row_transaction_data
+    FROM test_transaction_data
 ) x
 WHERE cnt > 1;
 
@@ -50,7 +63,7 @@ WITH nulls_checking AS (
         COUNT(*) - COUNT(week_number) AS week_number,
         COUNT(*) - COUNT(coupon_disc) AS coupon_disc,
         COUNT(*) - COUNT(coupon_match_disc) AS coupon_match_disc
-    FROM row_transaction_data
+    FROM test_transaction_data
 )
 
 SELECT *
@@ -65,7 +78,7 @@ FROM nulls_checking;
 SELECT
     MAX(household_key) AS max_household_key,
     MIN(household_key) AS min_household_key
-FROM row_transaction_data;
+FROM test_transaction_data;
 
 
 -- ============================================================
@@ -76,7 +89,7 @@ FROM row_transaction_data;
 SELECT
     MAX(basket_id) AS max_basket_id,
     MIN(basket_id) AS min_basket_id
-FROM row_transaction_data;
+FROM test_transaction_data;
 
 
 -- ============================================================
@@ -87,7 +100,7 @@ FROM row_transaction_data;
 SELECT
     MAX(day) AS max_day,
     MIN(day) AS min_day
-FROM row_transaction_data;
+FROM test_transaction_data;
 
 
 -- ============================================================
@@ -98,7 +111,7 @@ FROM row_transaction_data;
 SELECT
     MAX(product_id) AS max_product_id,
     MIN(product_id) AS min_product_id
-FROM row_transaction_data;
+FROM test_transaction_data;
 
 
 -- ============================================================
@@ -110,32 +123,41 @@ SELECT
     MAX(quantity) AS max_quantity,
     MIN(quantity) AS min_quantity,
     AVG(quantity) AS avg_quantity
-FROM row_transaction_data;
+FROM test_transaction_data;
 
-WITH quantity AS(
-SELECT 
-	quantity,
-	COUNT(*) AS quantity_cnt,
-	SUM(sales_value) AS sales_value
-FROM row_transaction_data
-GROUP BY quantity
-)
-,
-zero_quantity AS (
-SELECT 	quantity,sales_value 
-FROM
-row_transaction_data
-WHERE quantity = 0 AND sales_value > 0
-ORDER BY sales_value DESC
+
+WITH quantity AS (
+    SELECT
+        quantity,
+        COUNT(*) AS quantity_cnt,
+        SUM(sales_value) AS sales_value
+    FROM test_transaction_data
+    GROUP BY quantity
 ),
-pcnt AS(
-SELECT
-	COUNT(*) AS total,
-	ROUND((100.0 * COUNT(*) FILTER (WHERE quantity = 0 AND sales_value > 0 )) / COUNT(*),5) AS pcnt
-FROM row_transaction_data
+
+zero_quantity AS (
+    SELECT
+        quantity,
+        sales_value
+    FROM test_transaction_data
+    WHERE quantity = 0
+      AND sales_value > 0
+    ORDER BY sales_value DESC
+),
+
+pcnt AS (
+    SELECT
+        COUNT(*) AS total,
+        ROUND(
+            100.0 * COUNT(*) FILTER (
+                WHERE quantity = 0 AND sales_value > 0
+            ) / COUNT(*), 5
+        ) AS pcnt
+    FROM test_transaction_data
 )
 
-SELECT * FROM pcnt;
+SELECT *
+FROM pcnt;
 
 
 -- quantity = 0 but sales value > 0 so -> flag
@@ -150,16 +172,17 @@ SELECT * FROM pcnt;
 SELECT
     MAX(sales_value) AS max_value,
     MIN(sales_value) AS min_value
-FROM row_transaction_data;
+FROM test_transaction_data;
 
 
 -- Checking Sales_value's Outliers Using The Median Absolute Deviation
+
 
 WITH median AS (
     SELECT
         PERCENTILE_CONT(0.5)
         WITHIN GROUP (ORDER BY sales_value ASC) AS median
-    FROM row_transaction_data
+    FROM test_transaction_data
 ),
 
 deviation AS (
@@ -167,7 +190,7 @@ deviation AS (
         r.*,
         median,
         ABS(sales_value - median) AS deviation
-    FROM median m, row_transaction_data r
+    FROM median m, test_transaction_data r
 ),
 
 mad AS (
@@ -176,36 +199,57 @@ mad AS (
         WITHIN GROUP (ORDER BY deviation ASC) AS mad
     FROM deviation
 ),
-score AS 
-(
+
+score AS (
     SELECT
         d.*,
         m.mad,
         ((d.deviation / NULLIF(m.mad, 0))) * 0.6745 AS score
     FROM deviation d, mad m
 ),
-outlier_status AS(
 
-SELECT *,
-    CASE
-        WHEN sales_value IS NULL THEN 'missing value'
-        WHEN mad = 0 THEN 'cannot determine'
-        WHEN score > 3.5 THEN 'outlier'
-        ELSE 'normal'
-    END AS outlier_status
-	FROM score
+outlier_status AS (
+    SELECT *,
+        CASE
+            WHEN sales_value IS NULL THEN 'missing value'
+            WHEN mad = 0 THEN 'cannot determine'
+            WHEN score > 3.5 THEN 'outlier'
+            ELSE 'normal'
+        END AS outlier_status
+    FROM score
 ),
-pcnt AS(
-SELECT 
-	COUNT(*) AS total,
-	ROUND(100.0 * COUNT(*) FILTER (WHERE outlier_status = 'normal') / COUNT(*),2) AS normal_pcnt,
-	ROUND(100.0 * COUNT(*) FILTER (WHERE outlier_status = 'outlier')/ COUNT(*),2) AS outlier_pcnt,
-	ROUND(100.0 * COUNT(*) FILTER (WHERE outlier_status = 'missing value')/COUNT(*),2) AS missing_value_pcnt,
-	ROUND(100.0 * COUNT(*) FILTER (WHERE outlier_status = 'cannot determine')/COUNT(*),2) AS cannot_determine_pcnt
-FROM outlier_status
+
+pcnt AS (
+    SELECT
+        COUNT(*) AS total,
+        ROUND(
+            100.0 * COUNT(*) FILTER (
+                WHERE outlier_status = 'normal'
+            ) / COUNT(*), 2
+        ) AS normal_pcnt,
+
+        ROUND(
+            100.0 * COUNT(*) FILTER (
+                WHERE outlier_status = 'outlier'
+            ) / COUNT(*), 2
+        ) AS outlier_pcnt,
+
+        ROUND(
+            100.0 * COUNT(*) FILTER (
+                WHERE outlier_status = 'missing value'
+            ) / COUNT(*), 2
+        ) AS missing_value_pcnt,
+
+        ROUND(
+            100.0 * COUNT(*) FILTER (
+                WHERE outlier_status = 'cannot determine'
+            ) / COUNT(*), 2
+        ) AS cannot_determine_pcnt
+    FROM outlier_status
 )
 
-SELECT * FROM pcnt;
+SELECT *
+FROM pcnt;
 
 
 -- INVESTIGATE REQUIRED
@@ -218,8 +262,8 @@ SELECT * FROM pcnt;
 
 SELECT
     MAX(store_id) AS max_store_id,
-    MIN(store_id) AS min_stor_id
-FROM row_transaction_data;
+    MIN(store_id) AS min_store_id
+FROM test_transaction_data;
 
 
 -- ============================================================
@@ -231,21 +275,33 @@ SELECT
     MAX(retail_disc) AS max_retail_disc,
     MIN(retail_disc) AS min_retail_disc,
     AVG(retail_disc) AS avg_retail_disc
-FROM row_transaction_data;
+FROM test_transaction_data;
+
 
 -- positive values for retail_disc which is wrong
 
+
 SELECT *
-FROM row_transaction_data
+FROM test_transaction_data
 WHERE retail_disc > 0;
 
-WITH pcnt AS (
-SELECT COUNT(*) AS total,ROUND(100.0 * COUNT(*) FILTER(WHERE retail_disc > 0)/COUNT(*),5) AS positive_values
-FROM row_transaction_data
-)
-SELECT * FROM pcnt
 
--- IVESTIGATE REQUIRED
+WITH pcnt AS (
+    SELECT
+        COUNT(*) AS total,
+        ROUND(
+            100.0 * COUNT(*) FILTER (
+                WHERE retail_disc > 0
+            ) / COUNT(*), 5
+        ) AS positive_values
+    FROM test_transaction_data
+)
+
+SELECT *
+FROM pcnt;
+
+
+-- INVESTIGATE REQUIRED
 
 
 -- ===========================================================
@@ -253,34 +309,41 @@ SELECT * FROM pcnt
 -- ===========================================================
 
 
-SELECT 
-	MAX(trans_time) AS max_trans_time,
-	MIN(trans_time) AS min_trans_time
-FROM row_transaction_data;
+SELECT
+    MAX(trans_time) AS max_trans_time,
+    MIN(trans_time) AS min_trans_time
+FROM test_transaction_data;
 
 
 -- ============================================================
 -- 13. CHECKING WEEK_NUMBER
 -- ============================================================
 
+
 SELECT
-    MAX(week_number) AS mx_week_number,
+    MAX(week_number) AS max_week_number,
     MIN(week_number) AS min_week_number
-	FROM row_transaction_data;
+FROM test_transaction_data;
+
 
 -- ============================================================
 -- 14. CHECKING COUPON_DISC
 -- ============================================================
 
+
 SELECT coupon_disc
-FROM row_transaction_data
-WHERE coupon_disc > 0
+FROM test_transaction_data
+WHERE coupon_disc > 0;
+
 
 -- ============================================================
 -- 15. CHECKING COUPON_MATCH_DISC
 -- ============================================================
 
+
 SELECT coupon_match_disc
-FROM row_transaction_data
+FROM test_transaction_data
 WHERE coupon_match_disc > 0;
+
+
 --===============================================================
