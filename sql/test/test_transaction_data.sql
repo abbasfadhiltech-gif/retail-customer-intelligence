@@ -2,15 +2,6 @@
 SET SEARCH_PATH TO test;
 
 
-CREATE TABLE test_transaction_data AS
-SELECT * FROM row.row_transaction_data
-WHERE 1 = 0;
-
-
-INSERT INTO test_transaction_data
-SELECT * FROM row.row_transaction_data;
-
-
 SELECT *
 FROM test_transaction_data;
 

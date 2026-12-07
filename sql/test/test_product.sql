@@ -1,16 +1,6 @@
 
 SET SEARCH_PATH TO test;
 
-
-CREATE TABLE test_product AS 
-SELECT * FROM row.row_product
-WHERE 1 = 0;
-
-
-INSERT INTO test_product 
-SELECT * FROM row.row_product;
-
-
 SELECT *
 FROM test_product;
 
