@@ -1,6 +1,9 @@
 
 SET SEARCH_PATH TO test;
 
+CREATE TABLE test_transaction_data AS
+SELECT *
+FROM row.row_transaction_data
 
 SELECT *
 FROM test_transaction_data;

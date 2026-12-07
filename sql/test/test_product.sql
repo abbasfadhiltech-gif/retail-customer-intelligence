@@ -1,6 +1,10 @@
 
 SET SEARCH_PATH TO test;
 
+CREATE TABLE test_product AS 
+SELECT *
+FROM row.row_product;
+
 SELECT *
 FROM test_product;
 

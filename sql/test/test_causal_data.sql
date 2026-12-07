@@ -2,6 +2,11 @@
 SET SEARCH_PATH TO test;
 
 
+CREATE TABLE test_causal_data AS 
+SELECT * 
+FROM row.causal_data;
+
+
 SELECT * 
 FROM test_causal_data;
 
