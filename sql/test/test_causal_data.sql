@@ -8,7 +8,8 @@ FROM row.causal_data;
 
 
 SELECT * 
-FROM test_causal_data;
+FROM test_causal_data
+LIMIT 10;
 
 -- ====================================================
 -- CHECKING FOR DUBLICATES

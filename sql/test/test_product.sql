@@ -90,7 +90,8 @@ test_product p
 WHERE TRIM(department) = '' OR department IS NULL
 GROUP BY department;
 
-
+-- flag
+ 
 SELECT COUNT(*) AS total,
 ROUND(100.0 * COUNT(*) FILTER (WHERE p.department IS NULL OR TRIM(department) = '')/ COUNT(*),2) AS missing_department_transactions_pcnt
 FROM test_transaction_data t
@@ -120,20 +121,48 @@ ORDER BY 1 ASC;
 SELECT DISTINCT sub_commodity_desc
 FROM test_product;
 
+SELECT DISTINCT sub_commodity_desc 
+FROM test_product
+WHERE sub_commodity_desc ~ '[()]';
+
+
+
 SELECT DISTINCT sub_commodity_desc
 FROM test_product 
-WHERE sub_commodity_desc ~ '[()]'
+WHERE sub_commodity_desc LIKE '%(%'
+AND sub_commodity_desc NOT LIKE '%)%';
+
+
+SELECT DISTINCT sub_commodity_desc
+FROM test_product 
+WHERE sub_commodity_desc LIKE '%(';
+
+SELECT DISTINCT sub_commodity_desc
+FROM test_product 
+WHERE sub_commodity_desc LIKE '%/)';
+
+SELECT DISTINCT sub_commodity_desc
+FROM test_product
+WHERE sub_commodity_desc LIKE '*%';
+
+SELECT DISTINCT sub_commodity_desc
+FROM test_product
+WHERE sub_commodity_desc ~ '\([^)]*$';
+
 -- INVESTIGATE REQUIRED
+
+
+-- ========================================================================================================
 
 SELECT * FROM 
 test_product
 ORDER BY department ASC;
 
+
 -- sinc departmen is missing commodity_desc,sub_commidty_desc and current_size_of_product are also missing
 
-
 --- =======================================================================================================
--- CHECKING sub_commodity_desc
+-- CHECKING current_size_of_product
 -- ========================================================================================================
 
 SELECT DISTINCT current_size_of_product
@@ -159,6 +188,27 @@ WHERE REGEXP_REPLACE(current_size_of_product,'[a-zA-Z]','','g') = ''; -- only le
 SELECT DISTINCT current_size_of_product
 FROM test_product 
 WHERE current_size_of_product ~ '[0-9]' AND current_size_of_product ~ '[a-zA-Z]'; -- alphanumeric data
+
+select current_size_of_product FROM test_product
+WHERE current_size_of_product~ 'INCH';
+
+select current_size_of_product FROM test_product
+WHERE current_size_of_product LIKE '%*';
+
+
+select current_size_of_product FROM test_product
+WHERE current_size_of_product LIKE '-%';
+
+select current_size_of_product FROM test_product
+WHERE current_size_of_product LIKE '+%';
+
+
+-- =======================================================================================
+
+
+
+
+
 
 
 -- INVESTIGATE REQUIRED
