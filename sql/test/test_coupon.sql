@@ -17,8 +17,8 @@ SELECT COUNT(*) AS dublicates
 FROM(
 SELECT COUNT(*) 
 FROM test_coupon
-
 GROUP BY coupon_upc,product_id,campaign
+HAVING COUNT(*) > 1
 )x
 
 
@@ -61,8 +61,8 @@ FROM test_coupon
 -- =====================================================================================================
 
 SELECT DISTINCT campaign 
-FROM test_coupon;
-
+FROM test_coupon
+ORDER BY 1 ASC;
 
 SELECT MAX(campaign) max_campaign,MIN(campaign) AS min_campign
 FROM test_coupon;

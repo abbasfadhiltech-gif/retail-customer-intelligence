@@ -11,7 +11,7 @@ START TRANSACTION;
 
 
 -- ======================================
--- nothing to clean
+-- EVERYTHING GOOD
 -- ======================================
 
 
