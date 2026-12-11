@@ -102,6 +102,12 @@ test_product p
 
 -- INVESTIGATE REQUIRED
 
+SELECT * FROM 
+test_product
+ORDER BY department ASC;
+
+
+-- sinc departmen is missing commodity_desc,sub_commidty_desc and current_size_of_product are also missing
 -- ====================================================================================
 -- CHECKING BRAND 
 -- ====================================================================================
@@ -152,21 +158,11 @@ WHERE sub_commodity_desc ~ '\([^)]*$';
 -- INVESTIGATE REQUIRED
 
 
--- ========================================================================================================
-
-SELECT * FROM 
-test_product
-ORDER BY department ASC;
-
-
--- sinc departmen is missing commodity_desc,sub_commidty_desc and current_size_of_product are also missing
 
 --- =======================================================================================================
 -- CHECKING current_size_of_product
 -- ========================================================================================================
 
-SELECT DISTINCT current_size_of_product
-FROM test_product;
 
 
 SELECT *
@@ -175,7 +171,7 @@ WHERE TRIM(current_size_of_product) = '' OR current_size_of_product IS NULL
 ORDER BY department;
 
 
-SELECT DISTINCT current_size_of_product
+SELECT DISTINCT department,current_size_of_product
 FROM test_product 
 WHERE REGEXP_REPLACE(current_size_of_product,'[0-9]','','g') = ''; -- only numbers 
 
@@ -204,16 +200,6 @@ WHERE current_size_of_product LIKE '+%';
 
 
 -- =======================================================================================
-
-
-
-
-
-
-
--- INVESTIGATE REQUIRED
-
--- =========================================================================================================
 
 
 
