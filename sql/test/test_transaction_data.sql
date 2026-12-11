@@ -1,4 +1,3 @@
-
 SET SEARCH_PATH TO test;
 
 CREATE TABLE test_transaction_data AS
@@ -14,7 +13,7 @@ FROM test_transaction_data;
 -- ============================================================
 
 
-SELECT COUNT(*) AS test_cnt
+SELECT COUNT(*) AS dublicates
 FROM (
     SELECT *,
         COUNT(*) OVER (
@@ -120,13 +119,24 @@ SELECT
 FROM test_transaction_data;
 
 
+
+SELECT t.quantity,p.department,p.current_size_of_product FROM 
+test_transaction_data t
+JOIN  
+test_product p
+	ON(p.product_id = t.product_id)
+WHERE t.quantity = (SELECT MAX(quantity) FROM test_transaction_data);
+
+
+
+
 WITH quantity AS (
     SELECT
         quantity,
-        COUNT(*) AS quantity_cnt,
         SUM(sales_value) AS sales_value
     FROM test_transaction_data
     GROUP BY quantity
+	ORDER BY quantity
 ),
 
 zero_quantity AS (
@@ -151,11 +161,10 @@ pcnt AS (
 )
 
 SELECT *
-FROM pcnt;
+FROM zero_quantity;
 
 
 -- quantity = 0 but sales value > 0 so -> flag
--- INVESTIGATE REQUIRED
 
 
 -- ============================================================
@@ -164,94 +173,89 @@ FROM pcnt;
 
 
 SELECT
-    MAX(sales_value) AS max_value,
-    MIN(sales_value) AS min_value
+    MAX(sales_value) AS max_sales_value,
+    MIN(sales_value) AS min_sales_value,
+	AVG(sales_value) AS avg_sales_value
 FROM test_transaction_data;
 
 
--- Checking Sales_value's Outliers Using The Median Absolute Deviation
-
+-- Checking Sales_value's Outliers Using The Median Absolute Deviatio
 
 WITH median AS (
-    SELECT
-        PERCENTILE_CONT(0.5)
-        WITHIN GROUP (ORDER BY sales_value ASC) AS median
-    FROM test_transaction_data
+SELECT p.department,PERCENTILE_CONT(0.5) 
+WITHIN GROUP (ORDER BY t.sales_value) AS median
+FROM test_transaction_data t
+JOIN 
+test_product p
+	ON(t.product_id = p.product_id)
+GROUP BY p.department
 ),
-
-deviation AS (
-    SELECT
-        r.*,
-        median,
-        ABS(sales_value - median) AS deviation
-    FROM median m, test_transaction_data r
+diviation AS (
+SELECT t.*,p.department,m.median,ABS(m.median - t.sales_value) AS diviation
+FROM test_transaction_data t
+JOIN 
+test_product p
+	ON(t.product_id = p.product_id)
+JOIN
+median m
+	ON(p.department = m.department)
 ),
-
 mad AS (
-    SELECT
-        PERCENTILE_CONT(0.5)
-        WITHIN GROUP (ORDER BY deviation ASC) AS mad
-    FROM deviation
+SELECT department,PERCENTILE_CONT(0.5)
+WITHIN GROUP(ORDER BY diviation) AS mad
+FROM diviation
+GROUP BY department
 ),
-
 score AS (
-    SELECT
-        d.*,
-        m.mad,
-        ((d.deviation / NULLIF(m.mad, 0))) * 0.6745 AS score
-    FROM deviation d, mad m
+SELECT d.*,m.mad,(diviation / NULLIF(mad,0)) * 0.6745 AS score
+FROM diviation d
+JOIN 
+mad m 
+	ON(d.department = m.department)
 ),
-
-outlier_status AS (
-    SELECT *,
-        CASE
-            WHEN sales_value IS NULL THEN 'missing value'
-            WHEN mad = 0 THEN 'cannot determine'
-            WHEN score > 3.5 THEN 'outlier'
-            ELSE 'normal'
-        END AS outlier_status
-    FROM score
+status AS (
+SELECT *,
+CASE WHEN score > 3.5 THEN 'outlier'
+WHEN mad = 0  THEN 'cannot determine'
+WHEN sales_value IS NULL THEN 'missing value'
+ELSE 'normal'
+END AS statu
+FROM score
 ),
-
 pcnt AS (
-    SELECT
-        COUNT(*) AS total,
-        ROUND(
-            100.0 * COUNT(*) FILTER (
-                WHERE outlier_status = 'normal'
-            ) / COUNT(*), 2
-        ) AS normal_pcnt,
-
-        ROUND(
-            100.0 * COUNT(*) FILTER (
-                WHERE outlier_status = 'outlier'
-            ) / COUNT(*), 2
-        ) AS outlier_pcnt,
-
-        ROUND(
-            100.0 * COUNT(*) FILTER (
-                WHERE outlier_status = 'missing value'
-            ) / COUNT(*), 2
-        ) AS missing_value_pcnt,
-
-        ROUND(
-            100.0 * COUNT(*) FILTER (
-                WHERE outlier_status = 'cannot determine'
-            ) / COUNT(*), 2
-        ) AS cannot_determine_pcnt
-    FROM outlier_status
+SELECT COUNT(*) AS total,
+ROUND(100.0 * COUNT(*) FILTER (WHERE statu = 'outlier')/ COUNT(*),5) AS outliers,
+ROUND(100.0 * COUNT(*) FILTER (WHERE statu = 'cannot determine')/ COUNT(*),5) AS cannot_detrmine,
+ROUND(100.0 * COUNT(*) FILTER (WHERE statu = 'missing_value')/COUNT(*),5) AS missing_value,
+ROUND(100.0 * COUNT(*) FILTER (WHERE statu = 'normal') /COUNT(*),5) AS normal
+FROM status
 )
+SELECT * FROM pcnt;
+-- =========================================================================================
 
-SELECT *
-FROM pcnt;
+SELECT COALESCE(NULLIF(TRIM(department), ''), 'UNKNOWN') AS department,
+COUNT(*) AS cnt,SUM(t.sales_value) 
+FROM test_transaction_data t 
+JOIN test_product p
+	ON(p.product_id = t.product_id)
+WHERE (quantity = 0 AND  sales_value = 0 AND retail_disc = 0 AND coupon_disc = 0 AND coupon_match_disc = 0) 
+GROUP BY department;
 
 
--- INVESTIGATE REQUIRED
+-- zero quantity,sales_value,retail_disc,coupon_disc and coupon_match_disc >> unusual transactions >> flag
 
+SELECT COALESCE(NULLIF(TRIM(department), ''), 'UNKNOWN') AS department,
+COUNT(*) AS cnt,SUM(t.sales_value) 
+FROM test_transaction_data t 
+JOIN test_product p
+	ON(p.product_id = t.product_id)
+WHERE (quantity = 0) 
+GROUP BY department;
 
--- ============================================================
+-- zero quantity which is unusual transaction and the large mount of it in the unkown department >> flag
+-- =========================================================================================================
 -- 10. CHECKING STORE_ID
--- ============================================================
+-- =========================================================================================================
 
 
 SELECT
@@ -263,21 +267,23 @@ FROM test_transaction_data;
 -- ============================================================
 -- 11. CHECKING RETAIL_DISC
 -- ============================================================
-
-
 SELECT
     MAX(retail_disc) AS max_retail_disc,
     MIN(retail_disc) AS min_retail_disc,
     AVG(retail_disc) AS avg_retail_disc
 FROM test_transaction_data;
 
+SELECT * 
+FROM test_transaction_data
+ORDER BY retail_disc ASC;
+
+SELECT * 
+FROM test_transaction_data
+WHERE retail_disc > 0;
 
 -- positive values for retail_disc which is wrong
 
 
-SELECT *
-FROM test_transaction_data
-WHERE retail_disc > 0;
 
 
 WITH pcnt AS (
