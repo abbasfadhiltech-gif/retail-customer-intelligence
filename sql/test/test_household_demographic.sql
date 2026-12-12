@@ -46,7 +46,7 @@ SELECT * FROM nulls_checking;
 
 
 -- =========================================================
--- CHECKING classification_1
+-- CHECKING classification_1 >> AGE GROUP
 -- =========================================================
 SELECT * FROM(
 SELECT DISTINCT classification_1
@@ -56,14 +56,14 @@ ORDER BY REGEXP_REPLACE(classification_1,'[^0-9]','','g')::INT
 
 
 -- ===========================================================
--- CHECKING classification_2
+-- CHECKING classification_2  METERIAN STATUS (CODED)
 -- ===========================================================
 
 SELECT DISTINCT classification_2
 FROM test_household_demographic;
 
 -- ============================================================
--- CHECKING classification_3
+-- CHECKING classification_3 >> INCOME LEVEL
 -- ============================================================
 
 SELECT *
@@ -80,9 +80,9 @@ ORDER BY translate(lower(classification_3),'abcdefghijklmnopqrstuvwxyz','')::INT
 SELECT DISTINCT homeowner_desc
 FROM test_household_demographic;
 
--- =======================================================================
--- CHECKING classification_4
--- =======================================================================
+-- =======================================================================================
+-- CHECKING classification_4 >> HOUSEHOLD COMPOSIITION (SUCH IS SINGLE OR ADULTS WITH KIDS)
+-- =======================================================================================
 SELECT * FROM(
 SELECT DISTINCT classification_4
 FROM test_household_demographic
@@ -90,7 +90,7 @@ FROM test_household_demographic
 ORDER BY REGEXP_REPLACE(classification_4,'[^0-9]','','g');
 
 -- ========================================================================
--- CHECKING classification_5
+-- CHECKING classification_5 >> HOUSEHOLD SIZE
 -- ========================================================================
 SELECT * FROM (
 SELECT DISTINCT classification_5
