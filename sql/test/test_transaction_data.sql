@@ -346,4 +346,26 @@ FROM test_transaction_data
 WHERE coupon_match_disc > 0;
 
 
---===============================================================
+-- ============================================================
+-- CHECKING WHETHER HOUSEHOLDS EXIST IN THE DEMOGRAPHIC TABLE
+-- ============================================================
+
+SELECT COUNT(DISTINCT household_key)
+FROM test_transaction_data;
+
+
+SELECT COUNT(DISTINCT household_key)
+FROM test_household_demographic;
+
+
+SELECT COUNT(*) FROM(
+SELECT DISTINCT t.household_key , d.*
+FROM test_transaction_data t
+LEFT JOIN test_household_demographic d
+    ON t.household_key = d.household_key
+WHERE d.household_key IS NULL
+)x
+
+-- flag
+
+-- =============================================================

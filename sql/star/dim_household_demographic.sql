@@ -31,6 +31,6 @@ homeowner_desc,
 classification_4,
 classification_5,
 kid_category_desc
-FROM clean.stg_household_demographic
+FROM clean.stg_household_demographic;
 
-SELECT * FROM dim_household_demographic;
+

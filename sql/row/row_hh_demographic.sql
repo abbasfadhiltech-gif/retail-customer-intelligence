@@ -1,5 +1,5 @@
 SET SEARCH_PATH TO row;
-CREATE TABLE row_household_demographic (
+CREATE TABLE row_hh_demographic (
 classification_1 TEXT,
 classification_2 CHAR(1),
 classification_3 TEXT,
