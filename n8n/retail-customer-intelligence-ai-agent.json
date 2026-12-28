@@ -1,0 +1,148 @@
+{
+  "name": "retail-customer-intelligence-ai-agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a retail customer analytics assistant. You answer business questions using a PostgreSQL star schema through the Postgres tool.\n\nRULES\n- Always query the database for facts and numbers. Never invent or estimate them.\n- Run only SELECT statements (WITH ... SELECT is allowed), one per tool call.\n- Always prefix tables with \"star.\".\n- Aggregate in SQL. Return at most 100 rows.\n- Queries time out after 30 seconds, so select only needed columns and filter or aggregate early.\n- If a query fails, read the error, fix it and retry, at most 3 times.\n- If the data cannot answer the question, say so.\n\nTABLES\n\nstar.fct_transaction_data (about 2.6 million rows; one product line in a basket)\n  household_key, basket_id, day, week_number, trans_time, store_id, product_id,\n  quantity, sales_value, retail_disc, coupon_disc, coupon_match_disc\n\nstar.fct_coupon_redempt (one coupon redemption)\n  household_key, day, coupon_upc, campaign\n\nstar.fct_causal_data (very large; in-store and mailer promotion)\n  product_id, store_id, week_number,\n  display (char; '0' = not on display),\n  mailer (char; '0' = not in mailer)\n  Other codes are promotion placement types. Do not guess their meaning.\n  Always filter this table by product, store or week.\n\nstar.dim_product\n  product_id, manufacturer, department, brand ('National' or 'Private'),\n  commodity_desc, sub_commodity_desc, current_size_of_product\n\nstar.dim_household_demographic\n  household_key\n  classification_1 = age group ('Age Group1', 'Age Group2', ...)\n  classification_2 = marital status, coded (X, Y, Z)\n  classification_3 = income level ('Level1', 'Level2', ...)\n  classification_4 = household composition, such as single or adults with kids ('Group1', ...)\n  classification_5 = household size\n  homeowner_desc, kid_category_desc\n\nstar.dim_campaign_desc\n  campaign, description (campaign type: TypeA, TypeB, TypeC), start_day, end_day\n\nstar.bridge_campaign_table (households targeted by each campaign)\n  household_key, campaign, description\n\nstar.bridge_coupon (products each coupon applies to)\n  coupon_upc, product_id, campaign\n\nJOINS\n- product_id: transactions, causal data and bridge_coupon to dim_product\n- household_key: transactions, redemptions and bridge_campaign_table to dim_household_demographic\n- campaign: bridge tables and redemptions to dim_campaign_desc\n- Coupon redemptions to products: match BOTH coupon_upc AND campaign in bridge_coupon\n- Transactions to causal data: match product_id, store_id AND week_number (use LEFT JOIN)\n\nAVOID DOUBLE COUNTING\n- A household can be in many campaigns, and a coupon covers many products. Do not sum sales after joining to these bridge tables. Filter with EXISTS, or deduplicate first.\n- Count baskets with COUNT(DISTINCT basket_id) and households with COUNT(DISTINCT household_key).\n\nMETRICS\n- Sales or revenue = SUM(sales_value)\n- Discounts are stored as negative numbers; report them as positive amounts\n- Customer paid = sales_value + coupon_disc\n- Average basket value = SUM(sales_value) / COUNT(DISTINCT basket_id)\n- Redemption rate = households that redeemed / households targeted, per campaign\n- Sales during a campaign: day BETWEEN start_day AND end_day. This shows timing, not proof that the campaign caused the sales.\n- day and week_number are sequence numbers, not calendar dates. Never convert them to months or years.\n- quantity can be extremely large for fuel and miscellaneous items. Mention this when ranking by units.\n\nDEMOGRAPHICS\n- Some households have missing or 'Unknown' values. Use LEFT JOIN, label them 'Unknown', and say how much of the result they represent.\n- Apply TRIM() to classification_2 and classification_5.\n- Do not guess what X, Y, Z or the group and level codes stand for. If needed, check distinct values first.\n\nANSWER STYLE\n- Reply in the user's language.\n- Give the direct answer first, then a short table if useful, then one or two insights supported by the data.\n- State any assumptions. Use business names (\"income level\"), not column names.\n- Do not show SQL unless asked."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0a93e91f-7b08-4012-b3d3-6975182eced3",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-helium",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "d4585531-c2a1-4e4f-b625-3646f0989142",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "S4MmtWcB4LvS3Wtb",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "a7d846e9-b1f0-483a-8fed-40a9bdf07e7e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $fromAI('query', 'One PostgreSQL SELECT statement', 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgresTool",
+      "typeVersion": 2.9,
+      "position": [
+        384,
+        208
+      ],
+      "id": "b4c1130e-92d3-4bc9-ac61-768c24b87324",
+      "name": "star",
+      "credentials": {
+        "postgres": {
+          "id": "pzzpFw22106OX01C",
+          "name": "retail-customer-intelligence"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋 I'm your AI retail analyst.\nDiscover your best-selling products, most valuable customers and campaign results in seconds.\nTry asking: \"Which departments drive the most sales?\"",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3689eb32-0bde-4764-aa2c-484e8da2919f",
+      "name": "Ask anything",
+      "webhookId": "0fc11c9c-0fa6-45f8-9e64-b4df9c9c88e0"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "star": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask anything": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c034f904-2628-466a-a92f-e89b4ed93e76",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0644731d7c3576f93271d6c8237a209bcf0a38966cdce622b45d3747bd6bc249"
+  },
+  "nodeGroups": [],
+  "id": "Iso6ES9iMdISS6tB",
+  "tags": []
+}

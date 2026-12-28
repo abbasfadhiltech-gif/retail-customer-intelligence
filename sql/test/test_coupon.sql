@@ -1,14 +1,6 @@
-SET SEARCH_PATH TO test;
+SET SEARCH_PATH TO row;
 
-
-CREATE TABLE test_coupon AS 
-SELECT * 
-FROM row.row_coupon
-
-
-SELECT * FROM test_coupon;
-
--- =============================
+-- =============================================================================================
 -- CHECKING DUBLICATES
 -- ==============================================================================================
 
@@ -16,22 +8,22 @@ SELECT * FROM test_coupon;
 SELECT COUNT(*) AS dublicates
 FROM(
 SELECT COUNT(*) 
-FROM test_coupon
+FROM row_coupon
 GROUP BY coupon_upc,product_id,campaign
 HAVING COUNT(*) > 1
-)x
+)x;
 
 
 SELECT coupon_upc,product_id,campaign,COUNT(*) AS dublicates
-FROM test_coupon 
+FROM row_coupon 
 GROUP BY coupon_upc,product_id,campaign
 HAVING COUNT(*) > 1
 ORDER BY dublicates ASC;
 
 
 SELECT COUNT(*) AS total,
-(SELECT COUNT(*) FROM(SELECT DISTINCT * FROM test_coupon)) AS distinct_rows
-FROM test_coupon;
+(SELECT COUNT(*) FROM(SELECT DISTINCT * FROM row_coupon)) AS distinct_rows
+FROM row_coupon;
 
 -- flag ==>> dublicates
 
@@ -41,10 +33,10 @@ FROM test_coupon;
 
 
 SELECT DISTINCT coupon_upc  
-FROM test_coupon;
+FROM row_coupon;
 
 SELECT MAX(coupon_upc) AS max_coupon_upc,MIN(coupon_upc) AS min_coupon_upc
-FROM test_coupon;
+FROM row_coupon;
 
 
 -- ====================================================================================================
@@ -52,20 +44,20 @@ FROM test_coupon;
 -- ====================================================================================================
 
 SELECT DISTINCT product_id
-FROM test_coupon;
+FROM row_coupon;
 
 
 SELECT MAX(product_id) AS max_product_id,MIN(product_id) AS min_product_id
-FROM test_coupon
+FROM row_coupon;
 
 -- =====================================================================================================
 
 SELECT DISTINCT campaign 
-FROM test_coupon
+FROM row_coupon
 ORDER BY 1 ASC;
 
 SELECT MAX(campaign) max_campaign,MIN(campaign) AS min_campign
-FROM test_coupon;
+FROM row_coupon;
 
 
 -- =======================================================================================================

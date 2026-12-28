@@ -1,10 +1,11 @@
 SET SEARCH_PATH TO star;
 
-CREATE TABLE bridge_coupon AS
-SELECT * FROM clean.stg_coupon;
+CREATE TABLE bridge_coupon(coupon_upc BIGINT,product_id INT,campaign INT);
 
-SELECT * FROM bridge_coupon;
-
+TRUNCATE bridge_coupon;
+INSERT INTO bridge_coupon
+SELECT DISTINCT * FROM clean.stg_coupon
+WHERE coupon_upc IS NOT NULL  AND product_id IS NOT NULL AND campaign IS NOT NULL;
 
 
 ALTER TABLE bridge_coupon 

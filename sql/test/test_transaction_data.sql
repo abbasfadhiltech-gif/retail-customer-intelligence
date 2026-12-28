@@ -1,12 +1,4 @@
-SET SEARCH_PATH TO test;
-
-CREATE TABLE test_transaction_data AS
-SELECT *
-FROM row.row_transaction_data
-
-SELECT *
-FROM test_transaction_data;
-
+SET SEARCH_PATH TO row;
 
 -- ============================================================
 -- 1. CHECKING FOR DUBLICATES
@@ -31,7 +23,7 @@ FROM (
                 coupon_disc,
                 coupon_match_disc
         ) AS cnt
-    FROM test_transaction_data
+    FROM row_transaction_data
 ) x
 WHERE cnt > 1;
 
@@ -56,7 +48,7 @@ WITH nulls_checking AS (
         COUNT(*) - COUNT(week_number) AS week_number,
         COUNT(*) - COUNT(coupon_disc) AS coupon_disc,
         COUNT(*) - COUNT(coupon_match_disc) AS coupon_match_disc
-    FROM test_transaction_data
+    FROM row_transaction_data
 )
 
 SELECT *
@@ -71,7 +63,7 @@ FROM nulls_checking;
 SELECT
     MAX(household_key) AS max_household_key,
     MIN(household_key) AS min_household_key
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 -- ============================================================
@@ -82,7 +74,7 @@ FROM test_transaction_data;
 SELECT
     MAX(basket_id) AS max_basket_id,
     MIN(basket_id) AS min_basket_id
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 -- ============================================================
@@ -93,7 +85,7 @@ FROM test_transaction_data;
 SELECT
     MAX(day) AS max_day,
     MIN(day) AS min_day
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 -- ============================================================
@@ -104,7 +96,7 @@ FROM test_transaction_data;
 SELECT
     MAX(product_id) AS max_product_id,
     MIN(product_id) AS min_product_id
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 -- ============================================================
@@ -116,14 +108,14 @@ SELECT
     MAX(quantity) AS max_quantity,
     MIN(quantity) AS min_quantity,
     AVG(quantity) AS avg_quantity
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 
 SELECT t.quantity,p.department,p.current_size_of_product FROM 
-test_transaction_data t
+row_transaction_data t
 JOIN  
-test_product p
+row_product p
 	ON(p.product_id = t.product_id)
 WHERE t.quantity = (SELECT MAX(quantity) FROM test_transaction_data);
 
@@ -134,7 +126,7 @@ WITH quantity AS (
     SELECT
         quantity,
         SUM(sales_value) AS sales_value
-    FROM test_transaction_data
+    FROM row_transaction_data
     GROUP BY quantity
 	ORDER BY quantity
 ),
@@ -143,7 +135,7 @@ zero_quantity AS (
     SELECT
         quantity,
         sales_value
-    FROM test_transaction_data
+    FROM row_transaction_data
     WHERE quantity = 0
       AND sales_value > 0
     ORDER BY sales_value DESC
@@ -157,7 +149,7 @@ pcnt AS (
                 WHERE quantity = 0 AND sales_value > 0
             ) / COUNT(*), 5
         ) AS pcnt
-    FROM test_transaction_data
+    FROM row_transaction_data
 )
 
 SELECT *
@@ -176,7 +168,7 @@ SELECT
     MAX(sales_value) AS max_sales_value,
     MIN(sales_value) AS min_sales_value,
 	AVG(sales_value) AS avg_sales_value
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 -- Checking Sales_value's Outliers Using The Median Absolute Deviatio
@@ -184,17 +176,17 @@ FROM test_transaction_data;
 WITH median AS (
 SELECT p.department,PERCENTILE_CONT(0.5) 
 WITHIN GROUP (ORDER BY t.sales_value) AS median
-FROM test_transaction_data t
+FROM row_transaction_data t
 JOIN 
-test_product p
+row_product p
 	ON(t.product_id = p.product_id)
 GROUP BY p.department
 ),
 diviation AS (
 SELECT t.*,p.department,m.median,ABS(m.median - t.sales_value) AS diviation
-FROM test_transaction_data t
+FROM row_transaction_data t
 JOIN 
-test_product p
+row_product p
 	ON(t.product_id = p.product_id)
 JOIN
 median m
@@ -235,8 +227,8 @@ SELECT * FROM pcnt;
 
 SELECT COALESCE(NULLIF(TRIM(department), ''), 'UNKNOWN') AS department,
 COUNT(*) AS cnt,SUM(t.sales_value) 
-FROM test_transaction_data t 
-JOIN test_product p
+FROM row_transaction_data t 
+JOIN row_product p
 	ON(p.product_id = t.product_id)
 WHERE (quantity = 0 AND  sales_value = 0 AND retail_disc = 0 AND coupon_disc = 0 AND coupon_match_disc = 0) 
 GROUP BY department;
@@ -246,8 +238,8 @@ GROUP BY department;
 
 SELECT COALESCE(NULLIF(TRIM(department), ''), 'UNKNOWN') AS department,
 COUNT(*) AS cnt,SUM(t.sales_value) 
-FROM test_transaction_data t 
-JOIN test_product p
+FROM row_transaction_data t 
+JOIN row_product p
 	ON(p.product_id = t.product_id)
 WHERE (quantity = 0) 
 GROUP BY department;
@@ -261,7 +253,7 @@ GROUP BY department;
 SELECT
     MAX(store_id) AS max_store_id,
     MIN(store_id) AS min_store_id
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 -- ============================================================
@@ -271,14 +263,14 @@ SELECT
     MAX(retail_disc) AS max_retail_disc,
     MIN(retail_disc) AS min_retail_disc,
     AVG(retail_disc) AS avg_retail_disc
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 SELECT * 
-FROM test_transaction_data
+FROM row_transaction_data
 ORDER BY retail_disc ASC;
 
 SELECT * 
-FROM test_transaction_data
+FROM row_transaction_data
 WHERE retail_disc > 0;
 
 -- positive values for retail_disc which is wrong
@@ -294,7 +286,7 @@ WITH pcnt AS (
                 WHERE retail_disc > 0
             ) / COUNT(*), 5
         ) AS positive_values
-    FROM test_transaction_data
+    FROM row_transaction_data
 )
 
 SELECT *
@@ -312,7 +304,7 @@ FROM pcnt;
 SELECT
     MAX(trans_time) AS max_trans_time,
     MIN(trans_time) AS min_trans_time
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 -- ============================================================
@@ -323,7 +315,7 @@ FROM test_transaction_data;
 SELECT
     MAX(week_number) AS max_week_number,
     MIN(week_number) AS min_week_number
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 -- ============================================================
@@ -332,7 +324,7 @@ FROM test_transaction_data;
 
 
 SELECT coupon_disc
-FROM test_transaction_data
+FROM row_transaction_data
 WHERE coupon_disc > 0;
 
 
@@ -342,7 +334,7 @@ WHERE coupon_disc > 0;
 
 
 SELECT coupon_match_disc
-FROM test_transaction_data
+FROM row_transaction_data
 WHERE coupon_match_disc > 0;
 
 
@@ -351,20 +343,20 @@ WHERE coupon_match_disc > 0;
 -- ============================================================
 
 SELECT COUNT(DISTINCT household_key)
-FROM test_transaction_data;
+FROM row_transaction_data;
 
 
 SELECT COUNT(DISTINCT household_key)
-FROM test_household_demographic;
+FROM row_household_demographic;
 
 
 SELECT COUNT(*) FROM(
 SELECT DISTINCT t.household_key , d.*
-FROM test_transaction_data t
-LEFT JOIN test_household_demographic d
+FROM row_transaction_data t
+LEFT JOIN row_household_demographic d
     ON t.household_key = d.household_key
 WHERE d.household_key IS NULL
-)x
+)x;
 
 -- flag
 

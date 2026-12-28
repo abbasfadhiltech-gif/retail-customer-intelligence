@@ -10,9 +10,11 @@ sub_commodity_desc TEXT,
 current_size_of_product TEXT
 );
 
+TRUNCATE dim_product CASCADE;
 INSERT INTO dim_product(product_id,manufacturer,department,brand,commodity_desc,sub_commodity_desc,current_size_of_product)
-SELECT product_id,manufacturer,department,brand,commodity_desc,sub_commodity_desc,current_size_of_product
-FROM clean.stg_product;
+SELECT DISTINCT product_id,manufacturer,department,brand,commodity_desc,sub_commodity_desc,current_size_of_product
+FROM clean.stg_product
+WHERE product_id IS NOT NULL;
 
 SELECT * FROM dim_product;
 

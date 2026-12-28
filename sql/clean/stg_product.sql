@@ -1,13 +1,8 @@
 SET SEARCH_PATH TO clean;
 
-CREATE VIEW stg_product AS
-SELECT * FROM test.test_product;
+CREATE OR REPLACE  VIEW stg_product AS
+SELECT * FROM row.row_product;
 
-
-SELECT * FROM stg_product;
-
-
-START TRANSACTION;
 
 
 -- ===============================================
@@ -18,7 +13,6 @@ START TRANSACTION;
 DELETE FROM stg_product
 WHERE TRIM(department) = '' OR department IS NULL;
 
-COMMIT;
 
 
 -- ===================================================
@@ -41,7 +35,7 @@ AND sub_commodity_desc NOT LIKE '%)%';
 
 UPDATE stg_product
 SET sub_commodity_desc = LTRIM(sub_commodity_desc, '*')
-WHERE sub_commodity_desc LIKE '*%'
+WHERE sub_commodity_desc LIKE '*%';
 
 
 
@@ -52,10 +46,6 @@ WHERE sub_commodity_desc LIKE '%/)';
 UPDATE stg_product
 SET sub_commodity_desc = sub_commodity_desc || ')'
 WHERE sub_commodity_desc ~ '\([^)]*$';
-
-
-COMMIT;
-
 
 
 -- ==============================================================================
@@ -142,7 +132,6 @@ SET current_size_of_product = REGEXP_REPLACE(current_size_of_product,'@','','g')
 UPDATE stg_product
 SET current_size_of_product = TRIM(current_size_of_product);
 
-COMMIT;
 
 
 -- ===================================================================================

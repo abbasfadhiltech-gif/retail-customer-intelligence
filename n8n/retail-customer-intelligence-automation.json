@@ -1,0 +1,1011 @@
+{
+  "name": "retail-customer-intelligence",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "transaction_data.csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "10cf9397-128c-4138-9ff8-53429d060caa"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "9dfce3d1-cc2d-49b9-a3c3-36ca458ff7f6",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "product.csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "446f3587-c619-4cdb-9624-e2907450f5e5",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "campaign_table.csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "2b6de419-3df1-4da7-a6e1-5826f4969266",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "campaign_desc.csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "c23488ea-101d-460e-bea7-e8ffcdd284a4",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "coupon.csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "04c53080-be45-4a83-bc08-f60aa0152805",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "coupon_redempt.csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b51afae3-574c-4107-8b68-11fac0a7dec9",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "causal_data.csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a029923d-1d22-4d9f-8228-15ce301455b0",
+                    "leftValue": "={{ $json.name }}",
+                    "rightValue": "hh_demographic.csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        768,
+        352
+      ],
+      "id": "1fd7a8f8-f2bb-414c-ab2d-002f635b66a8",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1DkVfnoP6WKG0sIQwkEyfQyXd6FiCER19",
+          "mode": "list",
+          "cachedResultName": "landing-tables",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1DkVfnoP6WKG0sIQwkEyfQyXd6FiCER19"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        448
+      ],
+      "id": "6fd48fc2-7f85-40ee-92dc-06b78de768b1",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "U0x1Y6PAjTGPC6RS",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Only the first 64 KB of the file is read, so file size does not matter.\nconst csv = $json.header || '';\nconst source = $('Loop Over Files').item.json;\nconst headerLine = csv.split(/\\r?\\n/, 1)[0];\n\nif (!headerLine) {\n  throw new Error('CSV header is empty');\n}\n\nfunction parseCSVHeader(line) {\n  const result = [];\n  let value = '';\n  let quoted = false;\n\n  for (let i = 0; i < line.length; i++) {\n    const char = line[i];\n\n    if (char === '\"') {\n      if (quoted && line[i + 1] === '\"') {\n        value += '\"';\n        i++;\n      } else {\n        quoted = !quoted;\n      }\n    } else if (char === ',' && !quoted) {\n      result.push(value.trim());\n      value = '';\n    } else {\n      value += char;\n    }\n  }\n\n  result.push(value.trim());\n\n  return result.map((column, index) =>\n    index === 0 ? column.replace(/^\\uFEFF/, '') : column\n  );\n}\n\nconst columns = parseCSVHeader(headerLine);\n\nif (columns.some(column => !column)) {\n  throw new Error('Empty column name detected');\n}\n\nif (new Set(columns).size !== columns.length) {\n  throw new Error('Duplicate column names detected');\n}\n\nconst tableMap = {\n  'transaction_data.csv': 'row_transaction_data',\n  'campaign_table.csv': 'row_campaign_table',\n  'campaign_desc.csv': 'row_campaign_desc',\n  'coupon.csv': 'row_coupon',\n  'coupon_redempt.csv': 'row_coupon_redempt',\n  'causal_data.csv': 'row_causal_data',\n  'hh_demographic.csv': 'row_household_demographic',\n  'product.csv': 'row_product'\n};\n\nconst fileName = source.name;\nconst targetTable = tableMap[fileName];\n\nif (!targetTable) {\n  throw new Error(`Unknown CSV filename: ${fileName}`);\n}\n\nreturn {\n  json: {\n    fileName,\n    fileId: source.id,\n    fileSize: Number(source.size || 0),\n    targetSchema: 'row',\n    targetTable,\n    incomingColumns: columns,\n    columnCount: columns.length,\n    schemaInspection: 'completed'\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2672,
+        432
+      ],
+      "id": "144dc6ee-544b-4d9d-b5af-6d415acd4646",
+      "name": "Inspect Incoming CSV",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    EXISTS (\n        SELECT 1\n        FROM information_schema.tables\n        WHERE table_schema = $1\n          AND table_name = $2\n          AND table_type = 'BASE TABLE'\n    ) AS table_exists,\n\n    COALESCE(\n        (\n            SELECT json_agg(\n                json_build_object(\n                    'column_name', column_name,\n                    'data_type', data_type,\n                    'is_nullable', is_nullable\n                )\n                ORDER BY ordinal_position\n            )\n            FROM information_schema.columns\n            WHERE table_schema = $1\n              AND table_name = $2\n        ),\n        '[]'::json\n    ) AS existing_columns;",
+        "options": {
+          "queryReplacement": "={{ [$json.targetSchema, $json.targetTable] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        2896,
+        432
+      ],
+      "id": "48209790-8e27-447c-b081-04a6f1fbac07",
+      "name": "Inspect Existing ROW Schema",
+      "credentials": {
+        "postgres": {
+          "id": "pzzpFw22106OX01C",
+          "name": "Postgres account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\nconst incoming = $('Inspect Incoming CSV').item.json;\nconst db = $input.item.json;\n\nconst incomingColumns = incoming.incomingColumns || [];\n\nconst existingColumns = Array.isArray(db.existing_columns)\n  ? db.existing_columns\n  : typeof db.existing_columns === 'string'\n    ? JSON.parse(db.existing_columns || '[]')\n    : [];\n\nconst existingNames = existingColumns.map(\n  column => column.column_name\n);\n\n// Normalize names for comparison.\n// WEEK_NO is the CSV equivalent of week_number in PostgreSQL.\nfunction normalizeColumn(name) {\n  const normalized = name.toLowerCase();\n\n  if (normalized === 'week_no') {\n    return 'week_number';\n  }\n\n  return normalized;\n}\n\nconst normalizedExisting = existingNames.map(normalizeColumn);\nconst normalizedIncoming = incomingColumns.map(normalizeColumn);\n\nconst newColumns = incomingColumns.filter(\n  (column, index) =>\n    !normalizedExisting.includes(normalizedIncoming[index])\n);\n\nconst missingColumns = existingNames.filter(\n  (column, index) =>\n    !normalizedIncoming.includes(normalizedExisting[index])\n);\n\nconst tableExists =\n  db.table_exists === true ||\n  db.table_exists === 'true';\n\nconst schemaChanged =\n  !tableExists ||\n  newColumns.length > 0 ||\n  missingColumns.length > 0;\n\nlet changeType = 'none';\n\nif (!tableExists) {\n  changeType = 'new_table';\n} else if (newColumns.length && missingColumns.length) {\n  changeType = 'columns_added_and_missing';\n} else if (newColumns.length) {\n  changeType = 'new_columns';\n} else if (missingColumns.length) {\n  changeType = 'missing_columns';\n}\n\nreturn {\n  json: {\n    fileName: incoming.fileName,\n    targetSchema: incoming.targetSchema,\n    targetTable: incoming.targetTable,\n    tableExists,\n    incomingColumns,\n    existingColumns: existingNames,\n    newColumns,\n    missingColumns,\n    schemaChanged,\n    changeType,\n    approvalRequired: schemaChanged\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        432
+      ],
+      "id": "76e8e7ca-62d1-4f0f-aed4-a4688578f1d3",
+      "name": "Compare Database Schema"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c79e56dc-8905-4a05-8c25-32c0c55abfe3",
+              "leftValue": "={{ $json.schemaChanged }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3344,
+        432
+      ],
+      "id": "9f5f4e34-7166-4189-90d5-19761e83c443",
+      "name": "Schema Changed?"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "093776b9-6f54-4d51-ac7c-27aafb2b7810",
+      "name": "Loop Over Files",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        384,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "abbasfadhiltech@gmail.com",
+        "subject": "=Schema change: {{ $json.fileName }} ({{ $json.changeType }})",
+        "message": "=Table: row.{{ $json.targetTable }}\nNew columns: {{ $json.newColumns.join(', ') || 'none' }}\nMissing columns: {{ $json.missingColumns.join(', ') || 'none' }}\n\nApprove to apply the change and load the file.",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "id": "0f6de1df-d43c-4cc8-b1c3-4e07b58e4407",
+      "name": "Send Approval Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3568,
+        272
+      ],
+      "webhookId": "f56cf263-de70-4d68-bb03-34f3de70d00e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "B4UqPB3KD08ZDqDJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5fc209b8-41d2-42cc-9b50-a60bf77392eb",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "732d610f-1e0b-47d8-9533-c76e1e597682",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3792,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $('Compare Database Schema').first().json;\nconst q = n => '\"' + n.replace(/\"/g, '\"\"') + '\"';\nconst table = `\"row\".${q(s.targetTable)}`;\nlet sql;\nif (!s.tableExists) {\n  const cols = s.incomingColumns.map(c => c.toLowerCase());\n  sql = `CREATE SCHEMA IF NOT EXISTS \"row\"; CREATE TABLE IF NOT EXISTS ${table} (${cols.map(c => q(c) + ' text').join(', ')});`;\n} else {\n  sql = s.newColumns.map(c => `ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${q(c.toLowerCase())} text;`).join(' ') || 'SELECT 1;';\n}\nreturn [{ json: { sql } }];"
+      },
+      "id": "3ae6cf87-48d1-4c32-8164-a59ce6724bb4",
+      "name": "Build DDL",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4016,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "id": "3d8738bc-999e-4677-b493-50f9e098ef75",
+      "name": "Apply DDL",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        4240,
+        192
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "pzzpFw22106OX01C",
+          "name": "Postgres account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $('Compare Database Schema').first().json;\nconst file = $('Inspect Incoming CSV').first().json;\nconst norm = n => n.toLowerCase() === 'week_no' ? 'week_number' : n.toLowerCase();\nconst columnMap = {};\nfor (const c of s.incomingColumns) {\n  columnMap[c] = s.existingColumns.find(e => norm(e) === norm(c)) || c.toLowerCase();\n}\nconst list = Object.values(columnMap).map(c => `\"${c}\"`).join(', ');\nconst copyCommand = `\\\\copy \"row\".${s.targetTable} (${list}) FROM 'C:/path/to/${s.fileName}' WITH (FORMAT csv, HEADER true)`;\nreturn [{\n  json: { ...s, fileId: file.fileId, columnMap, copyCommand, tooLarge: ['transaction_data.csv', 'causal_data.csv'].includes(s.fileName) || file.fileSize > 50 * 1024 * 1024 }\n}];"
+      },
+      "id": "3f566b10-cdd3-4b7c-b5ca-8cadf45f047d",
+      "name": "Prepare Load",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4464,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "52855144-4a01-4b24-9926-e043c9a43200",
+              "leftValue": "={{ $json.tooLarge }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "89230b5c-ca6a-47cb-8faf-c90c29d2c929",
+      "name": "Large File?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4688,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "abbasfadhiltech@gmail.com",
+        "subject": "=Manual load needed: {{ $json.fileName }}",
+        "message": "=This file is too large to insert through n8n.\n\n1. Download it: https://drive.google.com/file/d/{{ $json.fileId }}/view\n2. In the command below, replace C:/path/to/ with the folder you saved it in.\n3. Run it in psql as one line:\n\n{{ $json.copyCommand }}\n\nWhen psql shows COPY and the row count, click Done.",
+        "approvalOptions": {
+          "values": {
+            "approveLabel": "Done"
+          }
+        },
+        "options": {}
+      },
+      "id": "675092d5-9296-4423-879b-0de07970b798",
+      "name": "Email Manual Load",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4912,
+        272
+      ],
+      "webhookId": "8ceabf76-17a8-4f08-b122-bc552c21f34d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "B4UqPB3KD08ZDqDJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "5a65ac2d-6fc0-4234-a10b-38b05af3b92c",
+      "name": "Extract CSV",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        5136,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const map = $('Prepare Load').first().json.columnMap;\nreturn $input.all().map((item, i) => ({\n  json: Object.fromEntries(Object.entries(map).map(([from, to]) => {\n    const v = item.json[from] ?? item.json['\\uFEFF' + from];\n    return [to, v === '' || v === undefined ? null : v];\n  })),\n  pairedItem: { item: i }\n}));"
+      },
+      "id": "d9125ee2-db59-48b0-863b-8eda74c9a6c5",
+      "name": "Map Columns",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5360,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "name",
+          "value": "row"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Prepare Load').first().json.targetTable }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "queryBatching": "transaction"
+        }
+      },
+      "id": "bac3de5c-5322-45c2-b450-eb2833441f70",
+      "name": "Insert Rows",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        6368,
+        720
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "pzzpFw22106OX01C",
+          "name": "Postgres account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $json.id }}?alt=media&supportsAllDrives=true",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Range",
+              "value": "bytes=0-65535"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "header"
+            }
+          }
+        }
+      },
+      "id": "3cf270cd-7fca-48cd-b69b-42b498bb742a",
+      "name": "Read CSV Header",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        912,
+        432
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "U0x1Y6PAjTGPC6RS",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.fileId }}"
+        },
+        "options": {}
+      },
+      "id": "27037cbf-e366-4923-9d7d-e691e1ccd135",
+      "name": "Download File",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        4912,
+        496
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "U0x1Y6PAjTGPC6RS",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SET SEARCH_PATH TO clean;\n\nCREATE OR REPLACE VIEW stg_transaction_data AS SELECT  * FROM row.row_transaction_data;\n\n\n-- =============================================================================================\n-- ROUNDING sales_value,retial_discm,coupon_disc AND coupon_match_disc\n-- =============================================================================================\n\n\nUPDATE stg_transaction_data\nSET \nsales_value = ROUND(sales_value,2),\nretail_disc = ROUND(retail_disc,2),\ncoupon_disc = ROUND(coupon_disc,2),\ncoupon_match_disc = ROUND(coupon_match_disc,2);\n\n\n-- =======================================================================\n-- REMOVING TRANSACTIONS WITH ZERO QUANTITY AND SALES_VALUE GREATER THAN 0\n-- =======================================================================\n\n\nDELETE FROM stg_transaction_data\nWHERE quantity = 0 AND sales_value > 0;\n\n\n-- =====================================================================================================\n-- REMOVING TRANSACTIONS WITH ZERO QUANTITY, SALES_VALUE, RETAIL_DISC, COUPON_DISC AND COUPON_MATCH_DISC\n-- ======================================================================================================\n\n\nDELETE FROM stg_transaction_data\nWHERE (quantity = 0 AND  sales_value = 0 AND retail_disc = 0 AND coupon_disc = 0 AND coupon_match_disc = 0);\n\n\n\n-- =========================================================================================================\n-- REMOVING UNUSUAL TRANSACTIONS WHERE QUANTITY IS 0\n-- =========================================================================================================\n\n\nDELETE FROM stg_transaction_data\nWHERE quantity = 0;\n\n\n\n-- ===========================================================================================================\n-- REMOVING WHERE retail_disc > 0\n-- ===========================================================================================================\n\n\nDELETE FROM stg_transaction_data\nWHERE retail_disc > 0;\n\n\n\n-- ==============================================================================================================\n\nCREATE OR REPLACE  VIEW stg_product AS\nSELECT * FROM row.row_product;\n\n\n\n-- ===============================================\n-- REMOVING MISSING DEPARTMENT PRODUCTS\n-- ===============================================\n\n\nDELETE FROM stg_product\nWHERE TRIM(department) = '' OR department IS NULL;\n\n\n\n-- ===================================================\n-- REMOVING UNUSUAL CHARACTERS FROM sub_commodity_desc\n-- ===================================================\n\n\nUPDATE stg_product\nSET sub_commodity_desc = REPLACE(sub_commodity_desc,'(','')\nWHERE sub_commodity_desc LIKE '%(';\n\n\n\nUPDATE stg_product\nSET sub_commodity_desc = CONCAT(sub_commodity_desc,')')\nWHERE sub_commodity_desc LIKE '%(%' \nAND sub_commodity_desc NOT LIKE '%)%';\n\n\n\nUPDATE stg_product\nSET sub_commodity_desc = LTRIM(sub_commodity_desc, '*')\nWHERE sub_commodity_desc LIKE '*%';\n\n\n\nUPDATE stg_product\nSET sub_commodity_desc = REGEXP_REPLACE(sub_commodity_desc, '/\\)$','')\nWHERE sub_commodity_desc LIKE '%/)';\n\nUPDATE stg_product\nSET sub_commodity_desc = sub_commodity_desc || ')'\nWHERE sub_commodity_desc ~ '\\([^)]*$';\n\n\n-- ==============================================================================\n-- current_size_of_product\n-- ==============================================================================\n\n\nUPDATE stg_product\nSET current_size_of_product = NULL\nWHERE TRIM(current_size_of_product) = '';\n\n\nUPDATE stg_product\nSET current_size_of_product = '0' || current_size_of_product\nWHERE current_size_of_product LIKE '.%';\n\nUPDATE stg_product\nSET current_size_of_product = REPLACE(current_size_of_product,'.','')\nWHERE current_size_of_product LIKE '%.';\n\nUPDATE stg_product\nSET current_size_of_product = REGEXP_REPLACE(TRIM(current_size_of_product), '\\s+', ' ', 'g');\n\nUPDATE stg_product\nSET current_size_of_product = LTRIM(current_size_of_product, '* ')\nWHERE current_size_of_product LIKE '*%';\n\n\nUPDATE stg_product \nSET current_size_of_product = REGEXP_REPLACE(TRIM(current_size_of_product), '\\s+', ' ', 'g')\nWHERE current_size_of_product ~ 'INCH';\n\nUPDATE stg_product\nSET current_size_of_product = RTRIM(current_size_of_product,'*')\nWHERE current_size_of_product LIKE '%*';\n\nUPDATE stg_product\nSET current_size_of_product = RTRIM(current_size_of_product,'+')\nWHERE current_size_of_product LIKE '+%';\n\nUPDATE stg_product\nSET current_size_of_product = LTRIM(current_size_of_product,':')\nWHERE current_size_of_product LIKE ':%';\n\nUPDATE stg_product\nSET current_size_of_product = LTRIM(current_size_of_product,'L')\nWHERE current_size_of_product =  'L 750ML';\n\nUPDATE stg_product\nSET current_size_of_product = LTRIM(current_size_of_product,'L')\nWHERE current_size_of_product =  'L 1 LB';\nUPDATE stg_product\nSET current_size_of_product = LTRIM(current_size_of_product,'L')\nWHERE current_size_of_product =  'N 1 LB';\n\nUPDATE stg_product\nSET current_size_of_product = LTRIM(current_size_of_product,'-')\nWHERE current_size_of_product LIKE '-%';\n\nUPDATE stg_product\nSET current_size_of_product = LTRIM(current_size_of_product,'+')\nWHERE current_size_of_product LIKE '+%';\n\nUPDATE stg_product\nSET current_size_of_product =\n    REGEXP_REPLACE(\n        current_size_of_product,\n        '^[A-Z]+\\s+',\n        ''\n   )\nWHERE current_size_of_product ~ '^[A-Z]+\\s+';\n\n\n\nUPDATE stg_product\nSET current_size_of_product = REGEXP_REPLACE(current_size_of_product,'.','')\nWHERE current_size_of_product LIKE '.%';\n\n\n\nUPDATE stg_product\nSET current_size_of_product = REGEXP_REPLACE(current_size_of_product,'@','','g');\n\nUPDATE stg_product\nSET current_size_of_product = TRIM(current_size_of_product);\n\n\n\n-- ===================================================================================\n\n\nCREATE OR REPLACE VIEW stg_household_demographic AS \nSELECT * FROM row.row_household_demographic;\n\n\n\n\nINSERT INTO stg_household_demographic(household_key)\nSELECT DISTINCT t.household_key \nFROM row.row_transaction_data t\nLEFT JOIN row.row_household_demographic d\n\tON(t.household_key = d.household_key)\nWHERE d.household_key IS NULL;\n\n\n\n\n-- =================================================\n-- =================================================\n\n\nCREATE OR REPLACE  VIEW stg_coupon_redempt AS\nSELECT * FROM row.row_coupon_redempt;\n\n\n\n-- ======================================\n-- EVERYTHING GOOD\n-- ======================================\n\nCREATE OR REPLACE VIEW stg_coupon AS\nSELECT  * FROM row.row_coupon;\n\n-- ==================================================================\n-- ==================================================================\n\n\n\nCREATE OR REPLACE VIEW stg_causal_data AS\nSELECT * FROM row.row_causal_data;\n\n\n\n-- ======================================\n-- EVERYTHING GOOD\n-- ======================================\n\n\nCREATE OR REPLACE VIEW stg_campaign_table AS\nSELECT * FROM row.row_campaign_table;\n\n\n\n-- ======================================\n-- EVERYTHING GOOD\n-- ======================================\n\n\nCREATE OR REPLACE VIEW stg_campaign_desc AS \nSELECT * FROM row.row_campaign_desc;\n\n\n\n\n--=======================================\n-- EVERYTHING GOOD\n--=======================================\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        592,
+        0
+      ],
+      "id": "2682dac3-0420-49e1-918b-5d80afadee6a",
+      "name": "Clean",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "pzzpFw22106OX01C",
+          "name": "Postgres account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SET SEARCH_PATH TO star;\n\nTRUNCATE fct_transaction_data,fct_coupon_redempt,dim_product,dim_household_demographic,dim_campaign_desc,dim_campaign_desc,bridge_coupon,bridge_campaign_table CASCADE;\n\n-- Inserting the dim,bridge tables first then the fact tables;\n--=====================================================================\nINSERT INTO dim_household_demographic \n(\nhousehold_key,\nclassification_1,\nclassification_2,\nclassification_3,\nhomeowner_desc, \nclassification_4,\nclassification_5,\nkid_category_desc)\nSELECT DISTINCT \nhousehold_key,\nclassification_1,\nclassification_2,\nclassification_3,\nhomeowner_desc, \nclassification_4,\nclassification_5,\nkid_category_desc\nFROM clean.stg_household_demographic\nWHERE household_key IS NOT NULL;\n-- ================================================================\nINSERT INTO dim_product(product_id,manufacturer,department,brand,commodity_desc,sub_commodity_desc,current_size_of_product)\nSELECT DISTINCT product_id,manufacturer,department,brand,commodity_desc,sub_commodity_desc,current_size_of_product\nFROM clean.stg_product\nWHERE product_id IS NOT NULL;\n-- ==================================================================\n\nINSERT INTO dim_campaign_desc\nSELECT DISTINCT * FROM clean.stg_campaign_desc\nWHERE campaign IS NOT NULL;\n-- ==================================================================\nINSERT INTO bridge_coupon\nSELECT DISTINCT * FROM clean.stg_coupon\nWHERE coupon_upc IS NOT NULL  AND product_id IS NOT NULL AND campaign IS NOT NULL;\n-- ==================================================================\nINSERT INTO bridge_campaign_table \nSELECT DISTINCT household_key,description,campaign\nFROM clean.stg_campaign_table\nWHERE household_key IS NOT NULL AND campaign IS NOT NULL;\n-- ==================================================================\nINSERT INTO fct_causal_data\nSELECT DISTINCT * FROM clean.stg_causal_data;\n-- ==================================================================\nINSERT INTO fct_coupon_redempt\nSELECT DISTINCT * FROM clean.stg_coupon_redempt;\n--===================================================================\nINSERT INTO fct_transaction_data\nSELECT DISTINCT * FROM clean.stg_transaction_data;\n-- ==================================================================\n\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        816,
+        0
+      ],
+      "id": "7e1d1e87-d02d-4b93-bc87-a2e8090e958f",
+      "name": "Star",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "pzzpFw22106OX01C",
+          "name": "Postgres account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Read CSV Header",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read CSV Header",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read CSV Header",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read CSV Header",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read CSV Header",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read CSV Header",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read CSV Header",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read CSV Header",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inspect Incoming CSV": {
+      "main": [
+        [
+          {
+            "node": "Inspect Existing ROW Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inspect Existing ROW Schema": {
+      "main": [
+        [
+          {
+            "node": "Compare Database Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare Database Schema": {
+      "main": [
+        [
+          {
+            "node": "Schema Changed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Files": {
+      "main": [
+        [
+          {
+            "node": "Clean",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schema Changed?": {
+      "main": [
+        [
+          {
+            "node": "Send Approval Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Load",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Approval Email": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Build DDL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build DDL": {
+      "main": [
+        [
+          {
+            "node": "Apply DDL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply DDL": {
+      "main": [
+        [
+          {
+            "node": "Prepare Load",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Load": {
+      "main": [
+        [
+          {
+            "node": "Large File?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Large File?": {
+      "main": [
+        [
+          {
+            "node": "Email Manual Load",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Manual Load": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract CSV": {
+      "main": [
+        [
+          {
+            "node": "Map Columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Columns": {
+      "main": [
+        [
+          {
+            "node": "Insert Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Rows": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read CSV Header": {
+      "main": [
+        [
+          {
+            "node": "Inspect Incoming CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Extract CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean": {
+      "main": [
+        [
+          {
+            "node": "Star",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Star": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "430cc495-ee6f-4af7-8838-e6030c803abf",
+  "meta": {
+    "instanceId": "0644731d7c3576f93271d6c8237a209bcf0a38966cdce622b45d3747bd6bc249"
+  },
+  "nodeGroups": [],
+  "id": "UwLdOoVqRVmKsHTX",
+  "tags": []
+}

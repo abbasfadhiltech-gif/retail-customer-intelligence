@@ -1,26 +1,21 @@
 SET SEARCH_PATH TO clean;
 
 
-CREATE VIEW stg_household_demographic AS 
-SELECT * FROM test.test_household_demographic;
+CREATE OR REPLACE VIEW stg_household_demographic AS 
+SELECT * FROM row.row_household_demographic;
 
 
-SELECT * FROM stg_household_demographic;
-
-
-START TRANSACTION;
 
 
 INSERT INTO stg_household_demographic(household_key)
 SELECT DISTINCT t.household_key 
-FROM test.test_transaction_data t
-LEFT JOIN test.test_household_demographic d
+FROM row.row_transaction_data t
+LEFT JOIN row.row_household_demographic d
 	ON(t.household_key = d.household_key)
 WHERE d.household_key IS NULL;
 
 
 
-COMMIT;
 
 -- =================================================
 -- =================================================

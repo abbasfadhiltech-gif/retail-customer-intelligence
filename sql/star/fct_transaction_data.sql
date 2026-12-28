@@ -8,14 +8,16 @@ product_id INT REFERENCES dim_product (product_id),
 quantity INT,
 sales_value NUMERIC,
 store_id INT,
-retial_disc NUMERIC,
+retail_disc NUMERIC,
 trans_time TIME WITHOUT TIME ZONE ,
 week_number INT,
 coupon_disc NUMERIC,
 coupon_match_disc NUMERIC);
 
+TRUNCATE fct_transaction_data CASCADE;
+
 INSERT INTO fct_transaction_data
-SELECT * FROM clean.stg_transaction_data;
+SELECT DISTINCT * FROM clean.stg_transaction_data;
 
 SELECT * FROM fct_transaction_data;
 

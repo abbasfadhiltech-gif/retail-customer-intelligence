@@ -3,8 +3,8 @@ SET SEARCH_PATH TO row;
 CREATE TABLE row_coupon_redempt(
 household_key INT,
 day INT,
-copoun_utc BIGINT,
-compaign INT
+coupon_upc BIGINT,
+campaign INT
 );
 
 SELECT * FROM row_coupon_redempt;

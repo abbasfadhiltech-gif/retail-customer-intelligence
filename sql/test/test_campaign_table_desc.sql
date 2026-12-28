@@ -1,12 +1,4 @@
-SET SEARCH_PATH TO test;
-
-
-CREATE TABLE test_campaign_desc AS 
-SELECT * 
-FROM row.row_campaign_desc;
-
-
-SELECT * FROM test_campaign_desc;
+SET SEARCH_PATH TO row;
 
 -- ======================================
 -- CHECKING DUBLICATES
@@ -15,10 +7,10 @@ SELECT * FROM test_campaign_desc;
 SELECT COUNT(*) AS dublicates
 FROM(
 SELECT COUNT(*)
-FROM test_campaign_desc
+FROM row_campaign_desc
 GROUP BY description,campaign,start_day,end_day
 HAVING COUNT(*) > 1
-)x
+)x;
 
 -- ==========================================
 -- CHECKING NULLS
@@ -31,7 +23,7 @@ COUNT(*) - COUNT(description) AS description,
 COUNT(*) - COUNT(campaign) AS campaign,
 COUNT(*) - COUNT(start_day) AS start_day,
 COUNT(*) - COUNT(end_day) AS end_day
-FROM test_campaign_desc
+FROM row_campaign_desc
 )
 
 SELECT * FROM nulls_checking;
@@ -41,14 +33,14 @@ SELECT * FROM nulls_checking;
 -- ============================================
 
 SELECT DISTINCT description
-FROM test_campaign_desc;
+FROM row_campaign_desc;
 
 -- ============================================
 -- CHECKING campaign
 -- ============================================
 
 SELECT DISTINCT campaign
-FROM test_campaign_desc
+FROM row_campaign_desc
 ORDER BY 1;
 
 -- =============================================
@@ -56,13 +48,13 @@ ORDER BY 1;
 -- =============================================
 
 SELECT start_day,end_day
-FROM test_campaign_desc
+FROM row_campaign_desc
 ORDER BY 1;
 
 SELECT * FROM (
 SELECT *,CASE WHEN start_day <= MAX(end_day) OVER(ORDER BY campaign
 ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) THEN 'overlap' ELSE 'normal' END AS statu
-FROM test_campaign_desc
+FROM row_campaign_desc
 ORDER BY campaign
 );
 

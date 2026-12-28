@@ -3,7 +3,7 @@ SET SEARCH_PATH TO row;
 CREATE TABLE row_coupon(
 coupon_upc BIGINT,
 product_id INT,
-compaign INT 
+campaign INT
 );
 
 SELECT * FROM row_coupon;

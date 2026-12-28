@@ -1,11 +1,4 @@
-SET SEARCH_PATH TO test;
-
-CREATE TABLE test_household_demographic AS
-SELECT *
-FROM row.row_hh_demographic;
-
-
-SELECT * FROM test_household_demographic;
+SET SEARCH_PATH TO row;
 
 -- ============================================
 -- CHECKING DUBLICATES
@@ -13,7 +6,7 @@ SELECT * FROM test_household_demographic;
 
 SELECT COUNT(*) AS dublicates FROM(
 SELECT COUNT(*) 
-FROM test_household_demographic
+FROM row_household_demographic
 GROUP BY classification_1,
 classification_2,
 classification_3,
@@ -23,7 +16,7 @@ classification_5,
 kid_category_desc,
 household_key
 HAVING COUNT(*) > 1
-)x
+)x;
 
 -- =============================================
 -- CHECKING NULLS
@@ -39,7 +32,7 @@ COUNT(*) - COUNT(classification_4) AS classification_4,
 COUNT(*) - COUNT(classification_5) AS classification_5,
 COUNT(*) - COUNT(kid_category_desc) AS kid_category_desc,
 COUNT(*) - COUNT(household_key) AS household_key
-FROM test_household_demographic
+FROM row_household_demographic
 )
 
 SELECT * FROM nulls_checking;
@@ -50,9 +43,9 @@ SELECT * FROM nulls_checking;
 -- =========================================================
 SELECT * FROM(
 SELECT DISTINCT classification_1
-FROM test_household_demographic
+FROM row_household_demographic
 )x
-ORDER BY REGEXP_REPLACE(classification_1,'[^0-9]','','g')::INT
+ORDER BY REGEXP_REPLACE(classification_1,'[^0-9]','','g')::INT;
 
 
 -- ===========================================================
@@ -60,7 +53,7 @@ ORDER BY REGEXP_REPLACE(classification_1,'[^0-9]','','g')::INT
 -- ===========================================================
 
 SELECT DISTINCT classification_2
-FROM test_household_demographic;
+FROM row_household_demographic;
 
 -- ============================================================
 -- CHECKING classification_3 >> INCOME LEVEL
@@ -69,23 +62,23 @@ FROM test_household_demographic;
 SELECT *
 FROM(
 SELECT DISTINCT classification_3 
-FROM test_household_demographic
+FROM row_household_demographic
 )
-ORDER BY translate(lower(classification_3),'abcdefghijklmnopqrstuvwxyz','')::INT
+ORDER BY translate(lower(classification_3),'abcdefghijklmnopqrstuvwxyz','')::INT;
 
 -- =======================================================================
 -- CHECKING homeowner_desc
 -- =======================================================================
 
 SELECT DISTINCT homeowner_desc
-FROM test_household_demographic;
+FROM row_household_demographic;
 
 -- =======================================================================================
 -- CHECKING classification_4 >> HOUSEHOLD COMPOSIITION (SUCH IS SINGLE OR ADULTS WITH KIDS)
 -- =======================================================================================
 SELECT * FROM(
 SELECT DISTINCT classification_4
-FROM test_household_demographic
+FROM row_household_demographic
 )x
 ORDER BY REGEXP_REPLACE(classification_4,'[^0-9]','','g');
 
@@ -94,7 +87,7 @@ ORDER BY REGEXP_REPLACE(classification_4,'[^0-9]','','g');
 -- ========================================================================
 SELECT * FROM (
 SELECT DISTINCT classification_5
-FROM test_household_demographic
+FROM row_household_demographic
 )
 ORDER BY REGEXP_REPLACE(classification_5,'[^0-9]','','g');
 
@@ -105,7 +98,7 @@ ORDER BY REGEXP_REPLACE(classification_5,'[^0-9]','','g');
 -- ==========================================================================
 
 SELECT DISTINCT kid_category_desc
-FROM test_household_demographic;
+FROM row_household_demographic;
 
 -- 3+ means 3 or more kids
 
@@ -114,11 +107,11 @@ FROM test_household_demographic;
 -- ===================================================================================
 
 SELECT DISTINCT household_key
-FROM test_household_demographic;
+FROM row_household_demographic;
 
 
 SELECT MAX(household_key) AS max_household_key,MIN(household_key) AS min_household_key
-FROM test_household_demographic;
+FROM row_household_demographic;
 
 
 -- ====================================================================================
