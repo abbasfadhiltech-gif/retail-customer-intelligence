@@ -105,9 +105,8 @@ Databricks Applications For Large Data.
 =======
 ## Next Version
 Databricks Applications for a large data.
->>>>>>> b9f7a50 (Revise 'Next Version' section in README)
+
 
 ## 📚 Data Source
->>>>>>> cfe7543 (Create README.md for Retail Customer Intelligence project)
 https://www.dunnhumby.com/source-files/
 ---
