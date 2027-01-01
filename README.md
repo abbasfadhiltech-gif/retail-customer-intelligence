@@ -90,12 +90,8 @@ Full automation is risky when the data changes shape. So the pipeline handles th
 
 **Data engineering** (layered architecture, data cleaning and testing) · **Data modelling** (star schema, bridge tables) · **SQL analytics** · **BI and dashboard design** · **Workflow automation** · **Applied AI**
 
-## 🗺️ What's next
-
-- [ ] Customer segmentation (RFM)
-- [ ] Campaign uplift analysis
-- [ ] Sales forecasting
-- [ ] Automated alerts on unusual sales changes
+## Next Version
+Databricks Applications for a large data.
 
 ## 📚 Data Source
 https://www.dunnhumby.com/source-files/
