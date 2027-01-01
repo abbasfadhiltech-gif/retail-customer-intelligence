@@ -90,7 +90,7 @@ Full automation is risky when the data changes shape. So the pipeline handles th
 
 **Data engineering** (layered architecture, data cleaning and testing) · **Data modelling** (star schema, bridge tables) · **SQL analytics** · **BI and dashboard design** · **Workflow automation** · **Applied AI**
 
-<<<<<<< HEAD
+
 ## Next Version
 Databricks Applications For Large Data.
 
@@ -102,6 +102,10 @@ Databricks Applications For Large Data.
 - [ ] Campaign uplift analysis
 - [ ] Sales forecasting
 - [ ] Automated alerts on unusual sales changes
+=======
+## Next Version
+Databricks Applications for a large data.
+>>>>>>> b9f7a50 (Revise 'Next Version' section in README)
 
 ## 📚 Data Source
 >>>>>>> cfe7543 (Create README.md for Retail Customer Intelligence project)
