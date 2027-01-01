@@ -91,7 +91,7 @@ Full automation is risky when the data changes shape. So the pipeline handles th
 **Data engineering** (layered architecture, data cleaning and testing) · **Data modelling** (star schema, bridge tables) · **SQL analytics** · **BI and dashboard design** · **Workflow automation** · **Applied AI**
 
 ## Next Version
-Databricks Applications for a large data.
+Databricks Applications For Large Data.
 
 ## 📚 Data Source
 https://www.dunnhumby.com/source-files/
